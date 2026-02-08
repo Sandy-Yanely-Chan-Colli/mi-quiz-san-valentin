@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nuestro Quiz 💘</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head>
+
+<body>
+  <div class="bg">
+    <div class="glow"></div>
+    <div class="hearts" aria-hidden="true"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span id="brandTitle">Misión: Conquistar tu corazón 💘</span>
+    </div>
+
+    <div class="hud-mini">
+      <div class="pill" id="pillLevel">Nivel: 1</div>
+      <div class="pill" id="pillScore">Puntos: 0</div>
+      <div class="pill" id="pillLives">Vidas: 3</div>
+      <div class="pill streak" id="pillStreak">Racha: 0</div>
+      <div class="pill timer" id="pillTimer" style="display:none;">⏳ 00</div>
+    </div>
+  </header>
+
+  <main class="app">
+
+    <!-- INTRO -->
+    <section class="screen active" id="screenIntro">
+      <div class="card big">
+        <h1 class="title">Nuestro Quiz: Ruta al Sí 💝</h1>
+        <p class="subtitle">
+          10 preguntas + un rompecabezas secreto.<br>
+          Solo si llegas al final… desbloqueas la pregunta más importante.
+        </p>
+
+        <div class="options">
+          <button class="btn primary" id="btnStart">Empezar 🚀</button>
+          <button class="btn ghost" id="btnHard">Modo Difícil 🔥 (OFF)</button>
+        </div>
+
+        <div class="tiny">
+           <br>Te amooo, y aunque esto es un jueguito, lo que hay detrás es real.<br>
+        
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="screen" id="screenQuiz">
+      <div class="card">
+        <div class="progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="row">
+          <div class="badge" id="badgeLevel">Nivel 1: Recuerdos</div>
+          <div class="badge subtle" id="badgeQ">Pregunta 1/10</div>
+        </div>
+
+        <h2 class="question" id="questionText">Pregunta...</h2>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="bottomRow">
+          <div class="left">
+            <button class="btn ghost" id="btnHint">Pista 💡 (<span id="hintCount">3</span>)</button>
+            <button class="btn ghost" id="btnSkip">Saltar ⏭️ (<span id="skipCount">1</span>)</button>
+          </div>
+
+          <div class="right">
+            <span class="combo" id="comboText"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUZZLE -->
+    <section class="screen" id="screenPuzzle">
+      <div class="card">
+        <div class="row">
+          <div class="badge">Minijuego: Rompecabezas 💘</div>
+          <div class="badge subtle" id="puzzleStats">Movimientos: 0 · ⏳ 00</div>
+        </div>
+
+        <h2 class="question">Arma nuestra foto para desbloquear el final</h2>
+        <p class="subtitle small">
+          Arrastra una pieza sobre otra para intercambiarlas.  
+          Cuando esté perfecta… se abre la puerta final 😈
+        </p>
+
+        <div class="puzzleWrap">
+          <div class="puzzle" id="puzzleBoard"></div>
+        </div>
+
+        <div class="options">
+          <button class="btn ghost" id="btnPuzzleReset">Mezclar otra vez 🔄</button>
+          <button class="btn primary" id="btnPuzzleGiveUp">Dame una pista 😅</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="screen" id="screenFinal">
+      <div class="card big finale">
+        <div class="finaleTop">
+          <h1 class="title">Llegaste hasta aquí…</h1>
+          <p class="subtitle">Eso solo significa una cosa.</p>
+        </div>
+
+        <div class="finalQuestion">
+          <h2>¿Quieres ser mi San Valentín? 💝</h2>
+        </div>
+
+        <div class="options finalBtns">
+          <button class="btn primary huge" id="btnYes">Sí 💘</button>
+          <button class="btn danger" id="btnNo">No 🙃</button>
+        </div>
+
+        <div class="tiny">(Pista: el botón “No” se pone nervioso 😌)</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Howler (audio) -->
+  <script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
